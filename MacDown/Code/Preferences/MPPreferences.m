@@ -33,6 +33,7 @@ static CGFloat    const kMPDefaultEditorLineSpacing = 3.0;
 static BOOL       const kMPDefaultEditorSyncScrolling = YES;
 static NSString * const kMPDefaultEditorThemeName = @"Tomorrow+";
 static NSString * const kMPDefaultHtmlStyleName = @"GitHub2";
+static NSString * const kMPDefaultHtmlDarkStyleName = @"Github2 (dark)";
 
 
 @interface MPPreferences ()
@@ -322,6 +323,7 @@ static NSString * const kMPDefaultHtmlStyleName = @"GitHub2";
 
 @dynamic htmlTemplateName;
 @dynamic htmlStyleName;
+@dynamic htmlDarkStyleName;
 @dynamic htmlDetectFrontMatter;
 @dynamic htmlTaskList;
 @dynamic htmlHideHorizontalRules;
@@ -424,6 +426,7 @@ static NSString * const kMPDefaultHtmlStyleName = @"GitHub2";
         @"editorLineSpacing": @(kMPDefaultEditorLineSpacing),
         @"editorSyncScrolling": @(kMPDefaultEditorSyncScrolling),
         @"htmlStyleName": kMPDefaultHtmlStyleName,
+        @"htmlDarkStyleName": kMPDefaultHtmlDarkStyleName,
         @"htmlDefaultDirectoryUrl": NSHomeDirectory().stringByAbbreviatingWithTildeInPath, @"documentZoomLevel": @1.0
     };
 }

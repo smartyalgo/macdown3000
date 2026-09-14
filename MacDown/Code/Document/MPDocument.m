@@ -2342,6 +2342,11 @@ static void MPAlignReferenceRange(const uint8_t *editor, NSRange er,
     return self.preferences.htmlStyleName;
 }
 
+- (NSString *)rendererDarkStyleName:(MPRenderer *)renderer
+{
+    return self.preferences.htmlDarkStyleName;
+}
+
 - (BOOL)rendererDetectsFrontMatter:(MPRenderer *)renderer
 {
     return self.preferences.htmlDetectFrontMatter;
@@ -3005,7 +3010,8 @@ static void MPAlignReferenceRange(const uint8_t *editor, NSRange er,
 
     MPExportPanelAccessoryViewController *controller =
         [[MPExportPanelAccessoryViewController alloc] init];
-    controller.stylesIncluded = (BOOL)self.preferences.htmlStyleName;
+    controller.stylesIncluded = self.preferences.htmlStyleName.length > 0
+                                || self.preferences.htmlDarkStyleName.length > 0;
     controller.highlightingIncluded = self.preferences.htmlSyntaxHighlighting;
     panel.accessoryView = controller.view;
 
@@ -3559,6 +3565,10 @@ static void MPAlignReferenceRange(const uint8_t *editor, NSRange er,
     NSString *stylePath = MPStylePathForName(self.preferences.htmlStyleName);
     if (stylePath)
         [self.renderer bumpTimestampForResourcePath:stylePath];
+    NSString *darkStylePath =
+        MPStylePathForName(self.preferences.htmlDarkStyleName);
+    if (darkStylePath)
+        [self.renderer bumpTimestampForResourcePath:darkStylePath];
     NSString *themePath =
         MPHighlightingThemeURLForName(
             self.preferences.htmlHighlightingThemeName).path;
